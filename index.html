@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="Протоколист">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10121f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<title>Протоколист</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
+<style>
+/* Одна колонка под iPhone, нижняя навигация, «бензобаки» готовности */
+:root{--bg:#eef0f7;--card:#fff;--fg:#181b2e;--mute:#585d78;--line:#d8dbe8;--accent:#3a46d0;--on-accent:#fff;--sun:#ffcc4d;--on-sun:#2a2100;--warn:#8a4b00;--warn-bg:#fff0d6;
+--head:'Unbounded',system-ui,sans-serif;--body:'Onest',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10121f;--card:#1a1d30;--fg:#eceefa;--mute:#a5a9c4;--line:#30344d;--accent:#8e97ff;--on-accent:#0d0f1f;--sun:#ffcc4d;--on-sun:#2a2100;--warn:#ffd28a;--warn-bg:#3a2b10;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10121f;--card:#1a1d30;--fg:#eceefa;--mute:#a5a9c4;--line:#30344d;--accent:#8e97ff;--on-accent:#0d0f1f;--sun:#ffcc4d;--on-sun:#2a2100;--warn:#ffd28a;--warn-bg:#3a2b10;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--body)}
+main{max-width:480px;margin:0 auto;padding-block:18px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+h1{font:600 22px/1.3 var(--head);margin:0;text-wrap:balance}
+h2{font:500 15px/1.35 var(--head);margin:0}
+p{margin:0}
+.small{font-size:13px;color:var(--mute)}
+.card{background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+button{font:500 15px/1.2 var(--body);border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:12px;padding:11px 14px;cursor:pointer;min-height:44px}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button.sun{background:var(--sun);border-color:var(--sun);color:var(--on-sun);font-weight:600}
+button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>button{flex:1 1 0;min-width:64px;padding-inline:8px;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.metrics b{display:block;font:500 17px var(--head);font-variant-numeric:tabular-nums}
+.tank{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center}
+.cells{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.cells i{height:14px;border-radius:4px;background:var(--line)}
+.cells i.on{background:var(--accent)}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:14px}
+.tag{align-self:flex-start;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--mute)}
+.list button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--card);border:0;border-radius:16px;padding:16px}
+.step{min-height:180px;justify-content:center}
+.big{font:500 20px/1.4 var(--head);text-wrap:balance}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-block:8px calc(8px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav div{max-width:448px;margin:0 auto;display:flex;gap:8px}
+nav button{flex:1;border:0}
+</style>
+
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<nav><div>
+<button data-go="now">Сейчас</button>
+<button data-go="protocols">Протоколы</button>
+<button data-go="data">Данные</button>
+</div></nav>
+
+<script>
+var SC = {
+ ok:{label:'Выспался',phrase:'Сил достаточно. Можно браться за сложное.',sleep:'7 ч 50',stress:34,pulse:57,tanks:[['Голова',4,'сон в норме'],['Тело',4,'пульс обычный'],['Рутина',5,'без ограничений']]},
+ low:{label:'Не выспался',phrase:'Сил меньше обычного. Начни с простого.',sleep:'5 ч 20',stress:58,pulse:63,tanks:[['Голова',2,'короткая ночь'],['Тело',3,'пульс чуть выше'],['Рутина',4,'это по силам']]}
+};
+var P = {
+ ochnulsya:{name:'Очнулся',status:'Черновик',when:'Утро',about:'Вместо ленты с утра: проснуться, запустить организм и сделать мини-достижения.',
+  why:'Мозгу утром нужно выработать нужные элементы, чтобы дальше вывозить эту прекрасную жизнь на бодром. Загрузишь его новостями, и он вцепится в них и уже не отпустит.',
+  steps:[
+   {t:'Вылезти из кровати',how:'Просто встань. Больше на этом шаге ничего не нужно.'},
+   {t:'Вакуум, 3 раза',how:'Натощак полностью выдохни, подтяни живот внутрь и вверх под рёбра, держи 10–15 секунд, расслабься и вдохни.',warn:'Не делать при беременности, грыже, болезнях желудка, кишечника или сердца и повышенном давлении.'},
+   {t:'Стакан воды, туалет по необходимости',how:'Налей стакан воды и выпей.'},
+   {t:'Зарядка: пять упражнений',how:'Открывается отдельным протоколом.',go:'zaryadka'}
+  ]},
+ zaryadka:{name:'Зарядка',status:'Согласовано',when:'Внутри «Очнулся»',about:'Пять упражнений из «Ока возрождения». Начни с 3 повторов, раз в неделю добавляй по 2, максимум 21.',
+  why:'Это утренняя разминка. Обещания омоложения и объяснения через чакры наукой не подтверждены.',
+  src:['Healthline: The 5 Tibetan Rites','https://www.healthline.com/health/5-tibetan-rites'],
+  warn:'При боли или сильном головокружении остановись. При проблемах с сердцем, дыханием или нервной системой, головокружениях, проблемах со спиной или шеей, беременности или операции за последние полгода сначала спроси врача.',
+  steps:[
+   {t:'Вращение',how:'Стоя, руки в стороны на уровне плеч, ладони вниз. Крутись по часовой стрелке. Дыши спокойно. При лёгком головокружении остановись.'},
+   {t:'Подъём ног лёжа',how:'На спине, руки вдоль тела, ладони в пол. Вдох: подними голову (подбородок к груди) и прямые ноги. Выдох: плавно опусти. Если тяжело, согни колени.'},
+   {t:'Прогиб на коленях',how:'Колени на ширине плеч, ладони на задней стороне бёдер. Выдох: подбородок к груди. Вдох: мягко прогнись назад, отводя голову.'},
+   {t:'Столик',how:'Сидя, ноги прямые на ширине плеч, ладони у бёдер. Вдох: подними таз до горизонтали, голову мягко назад. Задержи дыхание и напряги мышцы. Выдох: вернись.'},
+   {t:'Две собаки',how:'Старт в «собаке мордой вверх». Вдох: таз вверх, в «собаку мордой вниз». Выдох: вернись.'}
+  ]},
+ son:{name:'Буду спать хорошо',status:'Черновик',when:'Вечер или после короткой ночи',about:'Шесть привычек для нормального сна.',
+  why:'Это общие рекомендации по гигиене сна. Одна ночь не показатель, смотри на неделю.',
+  src:['CDC: About Sleep','https://www.cdc.gov/sleep/about/'],
+  steps:[
+   {t:'Ложиться и вставать в одно время',how:'Выбери время отбоя на сегодня.'},
+   {t:'Убрать экраны за 30 минут до сна',how:'Положи телефон подальше от кровати.'},
+   {t:'Тихая, спокойная и прохладная спальня',how:'Проветри и приглуши свет.'},
+   {t:'Без плотной еды и алкоголя перед сном',how:'Если голоден, перекуси легко.'},
+   {t:'Без кофеина после обеда и вечером',how:'Замени вечерний кофе или чай водой.'},
+   {t:'Двигаться днём',how:'Прогулка тоже считается.'}
+  ]}
+};
+var STUCK = {
+ 1:'Открой то, с чем надо работать, и минуту просто смотри. Делать ничего не нужно.',
+ 5:'Выбери самый маленький кусок задачи и делай только его.',
+ 10:'Сначала 2 минуты физухи или 2 минуты ничего. Потом 8 минут задачи.',
+ 30:'Убери телефон, поставь таймер и веди одну задачу до сигнала.'
+};
+var st = {sc:'low',stuck:null,level:1,i:0,why:null,cur:null};
+try{var l=+localStorage.getItem('pl-level');if(l>=1&&l<=3)st.level=l}catch(e){}
+var app=document.getElementById('app');
+
+function suggest(){
+ var h=new Date().getHours();
+ if(h>=5&&h<12) return ['ochnulsya','Сейчас утро. Сначала проснуться, потом всё остальное.'];
+ if(h>=19||h<5) return ['son','Уже вечер. Завтрашние силы начинаются сейчас.'];
+ return st.sc==='low'?['zaryadka','Короткая разминка поможет вгрузиться.']:null;
+}
+function now(){
+ var s=SC[st.sc], sg=suggest();
+ var h='<p class="small">Прототип: показатели ниже примерные, не твои. Переключи, чтобы увидеть разницу.</p><div class="row">';
+ for(var k in SC) h+='<button data-sc="'+k+'" aria-pressed="'+(k===st.sc)+'">'+SC[k].label+'</button>';
+ h+='</div><h1>'+s.phrase+'</h1><section class="card"><div class="metrics"><div><b>'+s.sleep+'</b><span class="small">сон</span></div><div><b>'+s.stress+'</b><span class="small">стресс</span></div><div><b>'+s.pulse+'</b><span class="small">пульс в покое</span></div></div></section>';
+ h+='<section class="card"><h2>Готовность</h2>';
+ s.tanks.forEach(function(t){
+  h+='<div class="tank"><span>'+t[0]+'</span><span class="cells" role="img" aria-label="'+t[1]+' из 5">';
+  for(var n=1;n<=5;n++) h+='<i'+(n<=t[1]?' class="on"':'')+'></i>';
+  h+='</span><span class="small">'+t[2]+'</span></div>';
+ });
+ h+='</section><section class="card"><h2>Следующий шаг</h2>';
+ if(sg) h+='<p class="big">'+P[sg[0]].name+'</p><p class="small">'+sg[1]+'</p><button class="primary" data-go="'+sg[0]+'">Начать</button>';
+ else h+='<p>Бери самую сложную задачу, пока есть силы.</p>';
+ h+='</section><section class="card"><h2>Не могу взяться</h2><p class="small">Сколько времени осилишь?</p><div class="row">';
+ [1,5,10,30].forEach(function(m){h+='<button data-min="'+m+'" aria-pressed="'+(st.stuck===m)+'">'+m+' мин</button>'});
+ h+='</div>';
+ if(st.stuck) h+='<p>'+STUCK[st.stuck]+'</p><p class="small">Мозг сопротивляется? Включай режим исследователя: любопытство сильнее лени.</p><span class="tag">Черновик</span>';
+ h+='</section><p class="small">Ближайшая задача появится здесь после подключения календаря.</p>';
+ return h;
+}
+function list(){
+ var h='<h1>Протоколы</h1><p>Запустил и делаешь. Думать не надо.</p><div class="list" style="display:flex;flex-direction:column;gap:10px">';
+ for(var k in P) h+='<button data-go="'+k+'"><h2>'+P[k].name+'</h2><span class="small">'+P[k].when+' · шагов: '+P[k].steps.length+' · '+P[k].status+'</span></button>';
+ return h+'</div>';
+}
+function proto(k){
+ var p=P[k], done=st.i>=p.steps.length, L=st.level;
+ var h='<div class="row"><button data-go="protocols" style="flex:0 0 auto">← Все протоколы</button></div><h1>'+p.name+'</h1><span class="tag">'+p.status+'</span><p>'+p.about+'</p>';
+ h+='<div><label for="lvl" class="small">Подробность</label><input id="lvl" type="range" min="1" max="3" step="1" value="'+L+'"><div class="scale"><span>Делать</span><span>Как</span><span>Почему</span></div></div>';
+ if(p.warn) h+='<p class="warn">'+p.warn+'</p>';
+ if(L===3) h+='<section class="card"><h2>Почему</h2><p>'+p.why+'</p>'+(p.src?'<a href="'+p.src[1]+'" target="_blank" rel="noopener">'+p.src[0]+'</a>':'')+'</section>';
+ if(done){
+  h+='<section class="card step"><p class="big">Готово. Мини-достижение есть.</p><button data-restart="1">Пройти ещё раз</button></section>';
+ }else{
+  var s=p.steps[st.i];
+  h+='<section class="card step"><p class="small">Шаг '+(st.i+1)+' из '+p.steps.length+'</p><p class="big">'+s.t+'</p>';
+  if(L>=2) h+='<p>'+s.how+'</p>';
+  if(s.warn) h+='<p class="warn">'+s.warn+'</p>';
+  if(s.go) h+='<button data-go="'+s.go+'">Открыть зарядку</button>';
+  h+='</section><div class="row">'+(st.i?'<button data-prev="1">Назад</button>':'')+'<button class="sun" data-next="1" style="flex-grow:2">Дальше</button></div>';
+ }
+ return h;
+}
+function data(){
+ return '<h1>Данные</h1><section class="card"><h2>Загрузка пока не подключена</h2><p>Здесь будет загрузка файла или скриншотов из Huawei Health и дата последнего обновления.</p><p class="small">Страница пока не читает и не хранит никаких данных о здоровье.</p></section><section class="card"><h2>Позже</h2><p>Облако определений и майндсетов, предложения в календаре.</p></section>';
+}
+function render(){
+ var k=location.hash.slice(1)||'now';
+ if(k!==st.cur){st.cur=k;st.i=0;window.scrollTo(0,0)}
+ if(!P[k]&&k!=='protocols'&&k!=='data') k='now';
+ app.innerHTML=P[k]?proto(k):k==='protocols'?list():k==='data'?data():now();
+ document.querySelectorAll('nav button').forEach(function(b){
+  b.setAttribute('aria-pressed',String(b.dataset.go===(P[k]?'protocols':k)));
+ });
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button'); if(!b) return;
+ if(b.dataset.go){ if(location.hash.slice(1)===b.dataset.go) return; location.hash=b.dataset.go; return; }
+ if(b.dataset.sc) st.sc=b.dataset.sc;
+ else if(b.dataset.min) st.stuck=+b.dataset.min;
+ else if(b.dataset.next) st.i++;
+ else if(b.dataset.prev) st.i--;
+ else if(b.dataset.restart) st.i=0;
+ render();
+});
+document.addEventListener('input',function(e){
+ if(e.target.id!=='lvl') return;
+ st.level=+e.target.value;
+ try{localStorage.setItem('pl-level',st.level)}catch(x){}
+ render(); document.getElementById('lvl').focus();
+});
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>
