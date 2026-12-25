@@ -47,8 +47,11 @@ a{color:var(--accent)}
 input[type=range]{width:100%;accent-color:var(--accent)}
 .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-block:8px calc(8px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-nav div{max-width:448px;margin:0 auto;display:flex;gap:8px}
-nav button{flex:1;border:0}
+nav div{max-width:448px;margin:0 auto;display:flex;gap:2px}
+nav button{flex:1;min-width:0;border:0;font-size:12px;padding-inline:2px}
+.slot{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}
+.slot time{font:500 13px var(--head);padding-top:18px;font-variant-numeric:tabular-nums}
+input[type=file]{font:inherit;max-width:100%}
 </style>
 
 </head>
@@ -57,6 +60,8 @@ nav button{flex:1;border:0}
 <nav><div>
 <button data-go="now">Сейчас</button>
 <button data-go="protocols">Протоколы</button>
+<button data-go="cloud">Облако</button>
+<button data-go="calendar">Календарь</button>
 <button data-go="data">Данные</button>
 </div></nav>
 
@@ -103,7 +108,7 @@ var STUCK = {
  10:'Сначала 2 минуты физухи или 2 минуты ничего. Потом 8 минут задачи.',
  30:'Убери телефон, поставь таймер и веди одну задачу до сигнала.'
 };
-var st = {sc:'low',stuck:null,level:1,i:0,why:null,cur:null};
+var st = {sc:'low',kind:'Все',pick:null,alt:{},stuck:null,level:1,i:0,why:null,cur:null};
 try{var l=+localStorage.getItem('pl-level');if(l>=1&&l<=3)st.level=l}catch(e){}
 var app=document.getElementById('app');
 
@@ -157,14 +162,52 @@ function proto(k){
  }
  return h;
 }
+var KINDS=['Все','Определение','Майндсет','Почитать','Посмотреть'];
+var CARDS=[
+ ['Определение','Сила воли','Не мышца, а бензобак веществ, которые мозг выработал сам и которые необходимо восполнять.','Это образная модель. Идея «истощения силы воли» в исследованиях спорна.'],
+ ['Определение','Руминация','Развлечение мозга: вместо идеи или плана он жуёт жвачку о никчёмности, пока его не отведут в другое место.'],
+ ['Определение','Осознанность','Отстрел того, о чём ты думаешь, зачем и что тебе это даёт, и навык на это повлиять.'],
+ ['Определение','Состояние потока','Сочетание факторов, которые позволяют окунуться в дело с головой и не терять фокус.'],
+ ['Майндсет','По чуть-чуть за раз','По секунде за раз. По минуте, по 5, по 10 минут, полчаса, час и так до суток. По одному дню за раз.'],
+ ['Почитать','Джадсон Брюер «Размотай свои нервы»','Книга о петле тревоги и о том, как выходить из неё через любопытство.'],
+ ['Посмотреть','Headspace: руководство по сну','Сериал о сне. Официальную ссылку ещё подберём.']
+];
+var SLOTS=[
+ ['09:00','Тело',[['Зарядка: пять упражнений','zaryadka'],['Прогулка 10 минут']]],
+ ['11:00','Голова',[['Одна сложная задача, 50 минут'],['Одна сложная задача, 25 минут']]],
+ ['14:00','Тело',[['Прогулка 15 минут'],['Разминка у стола, 5 минут']]],
+ ['16:00','Рутина',[['Разобрать сообщения'],['Навести порядок на столе'],['Оплатить счета']]],
+ ['22:30','Отдых',[['Буду спать хорошо','son'],['Убрать телефон и приглушить свет']]]
+];
+function cloud(){
+ var h='<h1>Облако</h1><p class="small">Тексты из заметки, пока не согласованы.</p><div class="row">';
+ KINDS.forEach(function(k){h+='<button data-kind="'+k+'" aria-pressed="'+(k===st.kind)+'" style="flex:0 0 auto">'+k+'</button>'});
+ h+='</div><button class="sun" data-random="1">Случайная карточка</button>';
+ var list=st.pick!==null?[CARDS[st.pick]]:CARDS.filter(function(c){return st.kind==='Все'||c[0]===st.kind});
+ list.forEach(function(c){
+  h+='<section class="card"><span class="tag">'+c[0]+'</span><h2>'+c[1]+'</h2><p>'+c[2]+'</p>'+(c[3]?'<p class="small">'+c[3]+'</p>':'')+'</section>';
+ });
+ return h;
+}
+function calendar(){
+ var h='<h1>Календарь</h1><p class="small">Пример дня. Твой календарь ещё не подключён. Типы предложений: черновик.</p>';
+ SLOTS.forEach(function(sl,n){
+  var opts=sl[2], i=st.alt[n]===undefined?(st.sc==='low'&&n===1?1:0):st.alt[n], o=opts[i%opts.length];
+  h+='<div class="slot"><time>'+sl[0]+'</time><section class="card"><span class="tag">'+sl[1]+'</span><h2>'+o[0]+'</h2><div class="row">';
+  if(o[1]) h+='<button class="primary" data-go="'+o[1]+'">Открыть</button>';
+  h+='<button data-alt="'+n+'" data-cur="'+i+'">Другой вариант</button></div></section></div>';
+ });
+ return h;
+}
 function data(){
- return '<h1>Данные</h1><section class="card"><h2>Загрузка пока не подключена</h2><p>Здесь будет загрузка файла или скриншотов из Huawei Health и дата последнего обновления.</p><p class="small">Страница пока не читает и не хранит никаких данных о здоровье.</p></section><section class="card"><h2>Позже</h2><p>Облако определений и майндсетов, предложения в календаре.</p></section>';
+ return '<h1>Данные</h1><section class="card"><h2>Выбрать файл</h2><p class="small">Скриншот или выгрузка из Huawei Health или Apple Health.</p><input type="file" id="file" accept="image/*,.zip,.json,.csv,.xml"><p id="picked" class="small">Разбор файлов пока не подключён. Файл никуда не отправляется.</p></section><section class="card"><h2>Откуда брать</h2><p><b>Скриншоты</b><br><span class="small">Самый быстрый способ.</span></p><p><b>Архив Huawei</b><br><span class="small">История целиком, нужно запросить.</span></p><p><b>Apple Health</b><br><span class="small">Для ежедневной выгрузки. Фазы сна могут не передаваться.</span></p></section>';
 }
 function render(){
  var k=location.hash.slice(1)||'now';
  if(k!==st.cur){st.cur=k;st.i=0;window.scrollTo(0,0)}
- if(!P[k]&&k!=='protocols'&&k!=='data') k='now';
- app.innerHTML=P[k]?proto(k):k==='protocols'?list():k==='data'?data():now();
+ var V={protocols:list,cloud:cloud,calendar:calendar,data:data};
+ if(!P[k]&&!V[k]) k='now';
+ app.innerHTML=P[k]?proto(k):V[k]?V[k]():now();
  document.querySelectorAll('nav button').forEach(function(b){
   b.setAttribute('aria-pressed',String(b.dataset.go===(P[k]?'protocols':k)));
  });
@@ -174,6 +217,9 @@ document.addEventListener('click',function(e){
  if(b.dataset.go){ if(location.hash.slice(1)===b.dataset.go) return; location.hash=b.dataset.go; return; }
  if(b.dataset.sc) st.sc=b.dataset.sc;
  else if(b.dataset.min) st.stuck=+b.dataset.min;
+ else if(b.dataset.kind){ st.kind=b.dataset.kind; st.pick=null; }
+ else if(b.dataset.random){ var r; do{r=Math.floor(Math.random()*CARDS.length)}while(r===st.pick); st.pick=r; st.kind='Все'; }
+ else if(b.dataset.alt) st.alt[b.dataset.alt]=+b.dataset.cur+1;
  else if(b.dataset.next) st.i++;
  else if(b.dataset.prev) st.i--;
  else if(b.dataset.restart) st.i=0;
@@ -184,6 +230,11 @@ document.addEventListener('input',function(e){
  st.level=+e.target.value;
  try{localStorage.setItem('pl-level',st.level)}catch(x){}
  render(); document.getElementById('lvl').focus();
+});
+document.addEventListener('change',function(e){
+ if(e.target.id!=='file'||!e.target.files[0]) return;
+ var f=e.target.files[0];
+ document.getElementById('picked').textContent='Выбран: '+f.name+', '+Math.ceil(f.size/1024)+' КБ. Он остался на телефоне: разбор пока не подключён.';
 });
 window.addEventListener('hashchange',render);
 render();
