@@ -18,15 +18,17 @@ if(navigator.standalone||matchMedia('(display-mode: standalone)').matches) locat
 :root{--bg:#eef0f7;--card:#fff;--fg:#181b2e;--mute:#585d78;--line:#d8dbe8;--accent:#3a46d0;--on-accent:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#10121f;--card:#1a1d30;--fg:#eceefa;--mute:#a5a9c4;--line:#30344d;--accent:#8e97ff;--on-accent:#0d0f1f;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 'Onest',system-ui,sans-serif}
-main{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-h1{font:600 24px/1.3 'Unbounded',system-ui,sans-serif;margin:0;text-wrap:balance}
-h2{font:500 16px/1.35 'Unbounded',system-ui,sans-serif;margin:0}
-p{margin:0}
-.card{background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
-ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 'Onest',system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:18px;padding:calc(32px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+h1{font:600 26px/1.35 'Unbounded',system-ui,sans-serif;margin:0;text-wrap:balance}
+h2{font:500 16px/1.45 'Unbounded',system-ui,sans-serif;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.lead{font:500 19px/1.55 'Unbounded',system-ui,sans-serif;text-wrap:balance;margin-top:14px}
+li{text-wrap:pretty;padding-left:4px}
+.card{background:var(--card);border-radius:20px;padding:24px 20px;margin-top:14px;display:flex;flex-direction:column;gap:18px}
+ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:16px}
 .small{font-size:13px;color:var(--mute)}
-.go{display:block;text-align:center;background:var(--accent);color:var(--on-accent);border-radius:12px;padding:14px;font-weight:600;text-decoration:none}
+.go{display:block;margin-top:14px;text-align:center;background:var(--accent);color:var(--on-accent);border-radius:12px;padding:14px;font-weight:600;text-decoration:none}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 </head>
@@ -34,8 +36,11 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <main>
 <h1>Привет! Это Протоколист</h1>
 <p>Он помогает, когда не понимаешь, что делать и с чего начать.</p>
-<p>Наши мозги очень любопытные. И если утром открыть глаза и взять телефон, то мозг моментально станет потреблять информацию, и из кровати вылезаешь уже с тревожкой, так как любопытный мозг просто нахватал себе информации и стал её пережёвывать. А если дать мозгу время проснуться, накормить его собственными достижениями, то естественный дофамин поможет дальше двигаться продуктивнее.</p>
-<p>Помочь мозгу: просто открывая глаза, открыть протокол вместо соцсетей и уведомлений. Тебе понравится, как ты себя почувствуешь после.</p>
+<p class="lead">Наши мозги очень любопытные.</p>
+<p>И если утром открыть глаза и взять телефон, то мозг моментально станет потреблять информацию, и из кровати вылезаешь уже с тревожкой, так как любопытный мозг просто нахватал себе информации и стал её пережёвывать.</p>
+<p>А если дать мозгу время проснуться, накормить его собственными достижениями, то естественный дофамин поможет дальше двигаться продуктивнее.</p>
+<p>Помочь мозгу: просто открывая глаза, открыть протокол вместо соцсетей и уведомлений.</p>
+<p>Тебе понравится, как ты себя почувствуешь после.</p>
 <p>Чтобы было совсем просто, можно добавить Протоколиста на отдельный экран телефона, и тогда не получится промахнуться на пути к лучшему самочувствию.</p>
 <section class="card">
 <h2>Как добавить на экран «Домой»</h2>
@@ -61,5 +66,29 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <a class="go" href="../">Открыть Протоколист</a>
 <p class="small">Это ранняя версия: тексты ещё дорабатываются, а показатели на экране «Сейчас» примерные.</p>
 </main>
+<script>
+/* Вёрстка: предлоги, союзы и частицы не висят в конце строки, тире и числа не отрываются */
+var BIND=' а б без бы в во вне вот вы где да даже для до если ещё её же за зато и из или их к как ко когда кроме ли либо лишь между мы на над не ни но о об обо около он от перед по пока под после при про с со среди так то ты у уж уже хотя чем через что чтобы я вместо возле ';
+function tie(s){
+ var p=s.replace(/([а-яё])-([а-яё])/gi,'$1-\u2060$2').replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2').split(/([ \n\t]+)/);
+ for(var i=1;i<p.length;i+=2){
+  var w=p[i-1], n=p[i+1]||'', m=w.match(/(?:^|[\u00a0«„("])([а-яё]+)$/i);
+  if((m&&BIND.indexOf(' '+m[1].toLowerCase()+' ')>=0)||/^(—|(же|бы|ли|б)([.,!?:;»)]|$))/i.test(n)||/^[\d\u2060–]+$/.test(w)) p[i]='\u00a0';
+ }
+ return p.join('');
+}
+function typo(root){
+ var it=document.createTreeWalker(root,4), t;
+ while((t=it.nextNode())) if(!t.parentNode.closest('script,style,svg')&&t.nodeValue.trim()) t.nodeValue=tie(t.nodeValue);
+ /* в последней строке не остаётся одно короткое слово */
+ root.querySelectorAll('p,li,h1,h2').forEach(function(el){
+  var x=el.lastChild; while(x&&x.nodeType===1) x=x.lastChild;
+  if(!x||x.nodeType!==3) return;
+  var v=x.nodeValue, k=v.lastIndexOf(' ');
+  if(k>0 && v.slice(0,k).split(' ').pop().length+v.length-k-1<=18) x.nodeValue=v.slice(0,k)+'\u00a0'+v.slice(k+1);
+ });
+}
+typo(document.querySelector('main'));
+</script>
 </body>
 </html>

@@ -19,13 +19,14 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10121f;--card:#1a1d30;--fg:#eceefa;--mute:#a5a9c4;--line:#30344d;--accent:#8e97ff;--on-accent:#0d0f1f;--sun:#ffcc4d;--on-sun:#2a2100;--warn:#ffd28a;--warn-bg:#3a2b10;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#10121f;--card:#1a1d30;--fg:#eceefa;--mute:#a5a9c4;--line:#30344d;--accent:#8e97ff;--on-accent:#0d0f1f;--sun:#ffcc4d;--on-sun:#2a2100;--warn:#ffd28a;--warn-bg:#3a2b10;color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--body)}
-main{max-width:480px;margin:0 auto;min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-block:18px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body)}
+main{max-width:480px;margin:0 auto;min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-block:24px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
 h1{font:600 22px/1.3 var(--head);margin:0;text-wrap:balance}
-h2{font:500 15px/1.35 var(--head);margin:0}
-p{margin:0}
+h2{font:500 15px/1.45 var(--head);margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.sents{display:flex;flex-direction:column;gap:12px}
 .small{font-size:13px;color:var(--mute)}
-.card{background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border-radius:20px;padding:22px 20px;display:flex;flex-direction:column;gap:14px}
 button{font:500 15px/1.2 var(--body);border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:12px;padding:11px 14px;cursor:pointer;min-height:44px}
 button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 button.sun{background:var(--sun);border-color:var(--sun);color:var(--on-sun);font-weight:600}
@@ -40,11 +41,11 @@ a{color:var(--accent)}
 .cells{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .cells i{height:14px;border-radius:4px;background:var(--line)}
 .cells i.on{background:var(--accent)}
-.warn{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:14px}
-.tag{align-self:flex-start;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--mute)}
-.list button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--card);border:0;border-radius:16px;padding:16px}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:16px;padding:16px;font-size:14px}
+.tag{align-self:flex-start;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.list button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:var(--card);border:0;border-radius:20px;padding:22px 20px}
 .step{min-height:180px;justify-content:center}
-.big{font:500 20px/1.4 var(--head);text-wrap:balance}
+.big{font:500 20px/1.5 var(--head);text-wrap:balance}
 input[type=range]{width:100%;accent-color:var(--accent)}
 .stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .stages button{border:0;font-size:13px;color:var(--mute);padding:6px 2px;text-align:center}
@@ -55,8 +56,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .progress i.on{background:var(--accent)}
 .count{color:var(--mute)}
 .bottom{margin-top:auto}
+.actions{position:sticky;bottom:calc(61px + env(safe-area-inset-bottom,0px));background:var(--bg);padding-block:8px;margin-block:-8px;z-index:1}
 .reward{align-items:center;text-align:center;padding-block:24px}
 .win{font:600 28px/1.2 var(--head)}
+.lab{font-weight:600}
 @media (prefers-reduced-motion:no-preference){.sunny{animation:pop .6s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.4) rotate(-20deg);opacity:0}}}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-block:8px calc(8px + env(safe-area-inset-bottom,0px));padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
 nav div{max-width:448px;margin:0 auto;display:flex;gap:2px}
@@ -92,10 +95,10 @@ var P = {
    {n:'Вода',act:'Выпить немного воды',cnt:'Туалет по необходимости',how:'Просто выпить немного воды.'}
   ]},
  zaryadka:{name:'Зарядка',status:'Согласовано',when:'После «Очнуться»',
-  why:['Даже одно занятие умеренной нагрузкой сразу снижает чувство тревоги и помогает лучше спать.','Короткая разминка легче такой нагрузки, зато с неё проще начать двигаться. Омоложение и «чакры», которые приписывают «Оку возрождения», наукой не подтверждены.'],
+  why:['Даже одно занятие умеренной нагрузкой сразу снижает чувство тревоги и помогает лучше спать.','Короткая разминка легче такой нагрузки, зато с неё проще начать двигаться. Омоложение и «чакры», которые приписывают этим упражнениям из Тибета, наукой не подтверждены.'],
   src:[['CDC: польза движения','https://www.cdc.gov/physical-activity-basics/benefits/index.html']],
   warn:'При боли или сильном головокружении остановиться. При проблемах с сердцем, дыханием или нервной системой, головокружениях, проблемах со спиной или шеей, беременности или операции за последние полгода сначала спросить врача.',
-  intro:'Раз в неделю можно добавлять по 2 повтора к каждому упражнению, максимум 21.',
+  about:'Это пять простых упражнений. Каждое повторить по 3 раза, а если нравится, то и больше, до 21.',
   steps:[
    {n:'Вращение',cnt:'3 повтора',show:1,how:'Стоя, руки в стороны на уровне плеч, ладони вниз. Крутиться по часовой стрелке. Дышать спокойно. При лёгком головокружении остановиться.'},
    {n:'Подъём ног лёжа',cnt:'3 повтора',show:1,how:'На спине, руки вдоль тела, ладони в пол. Вдох: поднять голову (подбородок к груди) и прямые ноги. Выдох: плавно опустить. Если тяжело, можно согнуть колени.'},
@@ -126,6 +129,31 @@ var STUCK = {
 };
 var st = {sc:'low',kind:'Все',pick:null,alt:{},stuck:null,level:1,i:0,cur:null,done:0};
 var app=document.getElementById('app');
+/* Вёрстка: предлоги, союзы и частицы не висят в конце строки, тире и числа не отрываются */
+var BIND=' а б без бы в во вне вот вы где да даже для до если ещё её же за зато и из или их к как ко когда кроме ли либо лишь между мы на над не ни но о об обо около он от перед по пока под после при про с со среди так то ты у уж уже хотя чем через что чтобы я вместо возле ';
+function tie(s){
+ var p=s.replace(/([а-яё])-([а-яё])/gi,'$1-\u2060$2').replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2').split(/([ \n\t]+)/);
+ for(var i=1;i<p.length;i+=2){
+  var w=p[i-1], n=p[i+1]||'', m=w.match(/(?:^|[\u00a0«„("])([а-яё]+)$/i);
+  if((m&&BIND.indexOf(' '+m[1].toLowerCase()+' ')>=0)||/^(—|(же|бы|ли|б)([.,!?:;»)]|$))/i.test(n)||/^[\d\u2060–]+$/.test(w)) p[i]='\u00a0';
+ }
+ return p.join('');
+}
+function typo(root){
+ var it=document.createTreeWalker(root,4), t;
+ while((t=it.nextNode())) if(!t.parentNode.closest('script,style,svg')&&t.nodeValue.trim()) t.nodeValue=tie(t.nodeValue);
+ /* в последней строке не остаётся одно короткое слово */
+ root.querySelectorAll('p,li,h1,h2').forEach(function(el){
+  var x=el.lastChild; while(x&&x.nodeType===1) x=x.lastChild;
+  if(!x||x.nodeType!==3) return;
+  var v=x.nodeValue, k=v.lastIndexOf(' ');
+  if(k>0 && v.slice(0,k).split(' ').pop().length+v.length-k-1<=18) x.nodeValue=v.slice(0,k)+'\u00a0'+v.slice(k+1);
+ });
+}
+/* одна мысль, один абзац */
+function sents(s){
+ return '<div class="sents">'+s.replace(/([.!?])\s+(?=[А-ЯЁ])/g,'$1\n').split('\n').map(function(x){return '<p>'+x.replace(/^(Вдох|Выдох):/,'<span class="lab">$1:</span>')+'</p>'}).join('')+'</div>';
+}
 
 function suggest(){
  var h=new Date().getHours();
@@ -150,7 +178,7 @@ function now(){
  h+='</section><section class="card"><h2>Не могу взяться</h2><p class="small">Сколько времени осилишь?</p><div class="row">';
  [1,5,10,30].forEach(function(m){h+='<button data-min="'+m+'" aria-pressed="'+(st.stuck===m)+'">'+m+' мин</button>'});
  h+='</div>';
- if(st.stuck) h+='<p>'+STUCK[st.stuck]+'</p><p class="small">Мозг сопротивляется? Можно включить режим исследователя: любопытство сильнее лени.</p><span class="tag">Черновик</span>';
+ if(st.stuck) h+=sents(STUCK[st.stuck])+'<p class="small">Мозг сопротивляется? Можно включить режим исследователя: любопытство сильнее лени.</p><span class="tag">Черновик</span>';
  h+='</section><p class="small">Ближайшая задача появится здесь после подключения календаря.</p>';
  return h;
 }
@@ -169,28 +197,28 @@ function proto(k){
  h+='</div></div>';
  if(L===1){
   h+='<span class="tag">Черновик</span><section class="card">';
-  p.why.forEach(function(x){h+='<p>'+x+'</p>'});
+  h+=sents(p.why.join(' '));
   if(p.src) h+='<p class="small">'+p.src.map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a>'}).join(' · ')+'</p>';
   h+='</section>';
   if(p.outro) h+='<p class="big">'+p.outro+'</p>';
-  h+='<button class="primary" data-level="2">Дальше: как это делать</button>';
-  if(p.warn) h+='<p class="warn bottom">'+p.warn+'</p>';
+  h+='<div class="row actions"><button class="primary" data-level="2">Дальше: как это делать</button></div>';
+  if(p.warn) h+='<div class="warn bottom">'+sents(p.warn)+'</div>';
  }else if(L===2){
   h+='<span class="tag">'+p.status+'</span>';
-  if(p.intro) h+='<p>'+p.intro+'</p>';
-  p.steps.forEach(function(s,x){h+='<section class="card"><h2>'+(x+1)+'. '+s.n+'</h2><p>'+s.how+'</p></section>'});
-  h+='<button class="primary" data-level="3">Делаем</button>';
+  if(p.about) h+='<section class="card">'+sents(p.about)+'</section>';
+  else p.steps.forEach(function(s,x){h+='<section class="card"><h2>'+(x+1)+'. '+s.n+'</h2>'+sents(s.how)+'</section>'});
+  h+='<div class="row actions"><button class="primary" data-level="3">Делаем</button></div>';
  }else{
   var s=p.steps[st.i];
   h+='<div class="progress" role="img" aria-label="Шаг '+(st.i+1)+' из '+n+'">';
   for(var x=0;x<n;x++) h+='<i'+(x<=st.i?' class="on"':'')+'></i>';
   h+='</div><section class="card step"><p class="big">'+(s.act||s.n)+'</p>';
-  if(s.show) h+='<p>'+s.how+'</p>';
+  if(s.show) h+=sents(s.how);
   if(s.cnt) h+='<p class="count">'+s.cnt+'</p>';
   h+='</section>';
-  h+='<div class="row">'+(st.i?'<button data-prev="1">Назад</button>':'')+'<button class="sun" data-next="1" style="flex-grow:2">Сделано</button></div>';
+  h+='<div class="row actions">'+(st.i?'<button data-prev="1">Назад</button>':'')+'<button class="sun" data-next="1" style="flex-grow:2">Сделано</button></div>';
   if(s.warn) h+='<p class="warn bottom">'+s.warn+'</p>';
-  if(p.warn) h+='<details class="small bottom"><summary>Когда не делать</summary><p>'+p.warn+'</p></details>';
+  if(p.warn) h+='<details class="small bottom"><summary>Когда не делать</summary>'+sents(p.warn)+'</details>';
  }
  return h;
 }
@@ -248,6 +276,7 @@ function render(){
  var V={protocols:list,now:now,cloud:cloud,calendar:calendar,data:data};
  if(!P[k]&&!V[k]) k='protocols';
  app.innerHTML=P[k]?proto(k):V[k]();
+ typo(app);
  document.querySelectorAll('nav button').forEach(function(b){
   b.setAttribute('aria-pressed',String(b.dataset.go===(P[k]?'protocols':k)));
  });
@@ -275,6 +304,7 @@ document.addEventListener('change',function(e){
  if(e.target.id!=='file'||!e.target.files[0]) return;
  var f=e.target.files[0];
  document.getElementById('picked').textContent='Выбран: '+f.name+', '+Math.ceil(f.size/1024)+' КБ. Он остался на телефоне: разбор пока не подключён.';
+ typo(document.getElementById('picked'));
 });
 window.addEventListener('hashchange',render);
 render();
