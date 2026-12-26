@@ -20,7 +20,7 @@
 :root[data-theme="dark"]{--bg:#10121f;--card:#1a1d30;--fg:#eceefa;--mute:#a5a9c4;--line:#30344d;--accent:#8e97ff;--on-accent:#0d0f1f;--sun:#ffcc4d;--on-sun:#2a2100;--warn:#ffd28a;--warn-bg:#3a2b10;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--body)}
-main{max-width:480px;margin:0 auto;padding-block:18px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+main{max-width:480px;margin:0 auto;min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-block:18px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
 h1{font:600 22px/1.3 var(--head);margin:0;text-wrap:balance}
 h2{font:500 15px/1.35 var(--head);margin:0}
 p{margin:0}
@@ -54,10 +54,11 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .progress i{flex:1;height:8px;border-radius:4px;background:var(--line)}
 .progress i.on{background:var(--accent)}
 .count{color:var(--mute)}
+.bottom{margin-top:auto}
 .reward{align-items:center;text-align:center;padding-block:24px}
 .win{font:600 28px/1.2 var(--head)}
 @media (prefers-reduced-motion:no-preference){.sunny{animation:pop .6s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.4) rotate(-20deg);opacity:0}}}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-block:8px calc(8px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-block:8px calc(8px + env(safe-area-inset-bottom,0px));padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
 nav div{max-width:448px;margin:0 auto;display:flex;gap:2px}
 nav button{flex:1;min-width:0;border:0;font-size:12px;padding-inline:2px}
 .slot{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}
@@ -79,51 +80,51 @@ input[type=file]{font:inherit;max-width:100%}
 <script>
 var SC = {
  ok:{label:'Выспался',phrase:'Сил достаточно. Можно браться за сложное.',sleep:'7 ч 50',stress:34,pulse:57,tanks:[['Голова',4,'сон в норме'],['Тело',4,'пульс обычный'],['Рутина',5,'без ограничений']]},
- low:{label:'Не выспался',phrase:'Сил меньше обычного. Начни с простого.',sleep:'5 ч 20',stress:58,pulse:63,tanks:[['Голова',2,'короткая ночь'],['Тело',3,'пульс чуть выше'],['Рутина',4,'это по силам']]}
+ low:{label:'Не выспался',phrase:'Сил меньше обычного. Лучше начать с простого.',sleep:'5 ч 20',stress:58,pulse:63,tanks:[['Голова',2,'короткая ночь'],['Тело',3,'пульс чуть выше'],['Рутина',4,'это по силам']]}
 };
 var P = {
- ochnulsya:{name:'Очнулся',status:'Черновик',when:'Утро',
+ ochnulsya:{name:'Очнуться',status:'Черновик',when:'Утро',
   why:['Мозгу утром нужно выработать нужные элементы, чтобы дальше вывозить эту прекрасную жизнь на бодром, а не на угнетённом.','Он всегда любопытный: загрузишь новостями или мыслями о жизни, он вцепится в них в том состоянии, в каком есть, и уже не отпустит. В итоге он занят тревожкой, а на остальное сил не очень хватает.'],
+  outro:'Так накормим мозг первыми достижениями',
   steps:[
-   {n:'Подъём',act:'Встань с кровати',how:'Поставь будильник подальше: чтобы выключить его, придётся встать.'},
-   {n:'Вакуум',act:'Вакуум живота',cnt:'3 раза по 10–15 секунд',how:'Натощак полностью выдохни, подтяни живот внутрь и вверх под рёбра, замри, потом расслабься и вдохни.',warn:'Не делать при беременности, грыже, болезнях желудка, кишечника или сердца и повышенном давлении.'},
-   {n:'Вода',act:'Выпей стакан воды',cnt:'Туалет по необходимости',how:'Приготовь стакан с вечера, чтобы утром не искать.'},
-   {n:'Зарядка',act:'Сделай зарядку',how:'Это отдельный протокол из пяти упражнений. Он откроется, когда дойдёшь до этого шага.',go:'zaryadka'}
+   {n:'Подъём',act:'Выбраться из кровати',how:'Просто выбраться из кровати.'},
+   {n:'Вакуум',act:'Вакуум живота',cnt:'3 раза по 10–15 секунд',show:1,how:'Натощак полностью выдохнуть, подтянуть живот внутрь и вверх под рёбра, замереть, потом расслабиться и вдохнуть.',warn:'Не делать при беременности, грыже, болезнях желудка, кишечника или сердца и повышенном давлении.'},
+   {n:'Вода',act:'Выпить немного воды',cnt:'Туалет по необходимости',how:'Просто выпить немного воды.'}
   ]},
- zaryadka:{name:'Зарядка',status:'Согласовано',when:'Внутри «Очнулся»',
+ zaryadka:{name:'Зарядка',status:'Согласовано',when:'После «Очнуться»',
   why:['Даже одно занятие умеренной нагрузкой сразу снижает чувство тревоги и помогает лучше спать.','Короткая разминка легче такой нагрузки, зато с неё проще начать двигаться. Омоложение и «чакры», которые приписывают «Оку возрождения», наукой не подтверждены.'],
   src:[['CDC: польза движения','https://www.cdc.gov/physical-activity-basics/benefits/index.html']],
-  warn:'При боли или сильном головокружении остановись. При проблемах с сердцем, дыханием или нервной системой, головокружениях, проблемах со спиной или шеей, беременности или операции за последние полгода сначала спроси врача.',
-  intro:'Раз в неделю добавляй по 2 повтора к каждому упражнению, максимум 21.',
+  warn:'При боли или сильном головокружении остановиться. При проблемах с сердцем, дыханием или нервной системой, головокружениях, проблемах со спиной или шеей, беременности или операции за последние полгода сначала спросить врача.',
+  intro:'Раз в неделю можно добавлять по 2 повтора к каждому упражнению, максимум 21.',
   steps:[
-   {n:'Вращение',cnt:'3 повтора',how:'Стоя, руки в стороны на уровне плеч, ладони вниз. Крутись по часовой стрелке. Дыши спокойно. При лёгком головокружении остановись.'},
-   {n:'Подъём ног лёжа',cnt:'3 повтора',how:'На спине, руки вдоль тела, ладони в пол. Вдох: подними голову (подбородок к груди) и прямые ноги. Выдох: плавно опусти. Если тяжело, согни колени.'},
-   {n:'Прогиб на коленях',cnt:'3 повтора',how:'Колени на ширине плеч, ладони на задней стороне бёдер. Выдох: подбородок к груди. Вдох: мягко прогнись назад, отводя голову.'},
-   {n:'Столик',cnt:'3 повтора',how:'Сидя, ноги прямые на ширине плеч, ладони у бёдер. Вдох: подними таз до горизонтали, голову мягко назад. Задержи дыхание и напряги мышцы. Выдох: вернись.'},
-   {n:'Две собаки',cnt:'3 повтора',how:'Старт в «собаке мордой вверх». Вдох: таз вверх, в «собаку мордой вниз». Выдох: вернись.'}
+   {n:'Вращение',cnt:'3 повтора',show:1,how:'Стоя, руки в стороны на уровне плеч, ладони вниз. Крутиться по часовой стрелке. Дышать спокойно. При лёгком головокружении остановиться.'},
+   {n:'Подъём ног лёжа',cnt:'3 повтора',show:1,how:'На спине, руки вдоль тела, ладони в пол. Вдох: поднять голову (подбородок к груди) и прямые ноги. Выдох: плавно опустить. Если тяжело, можно согнуть колени.'},
+   {n:'Прогиб на коленях',cnt:'3 повтора',show:1,how:'Колени на ширине плеч, ладони на задней стороне бёдер. Выдох: подбородок к груди. Вдох: мягко прогнуться назад, отводя голову.'},
+   {n:'Столик',cnt:'3 повтора',show:1,how:'Сидя, ноги прямые на ширине плеч, ладони у бёдер. Вдох: поднять таз до горизонтали, голову мягко назад. Задержать дыхание и напрячь мышцы. Выдох: вернуться.'},
+   {n:'Две собаки',cnt:'3 повтора',show:1,how:'Старт в «собаке мордой вверх». Вдох: таз вверх, в «собаку мордой вниз». Выдох: вернуться.'}
   ]},
  son:{name:'Буду спать хорошо',status:'Черновик',when:'Вечер или после короткой ночи',
-  why:['Одинаковое время отбоя и подъёма настраивает внутренние часы. Яркий свет экранов подсказывает мозгу, что пора бодрствовать.','Кофеин действует несколько часов, а алкоголь и плотный ужин мешают спать крепко. Одна ночь не показатель, смотри на неделю.'],
+  why:['Одинаковое время отбоя и подъёма настраивает внутренние часы. Яркий свет экранов подсказывает мозгу, что пора бодрствовать.','Кофеин действует несколько часов, а алкоголь и плотный ужин мешают спать крепко. Одна ночь не показатель, лучше смотреть на неделю.'],
   src:[['CDC: о сне','https://www.cdc.gov/sleep/about/'],['NHLBI: сон и здоровье','https://www.nhlbi.nih.gov/news/2018/sweet-dreams-researchers-explore-link-between-sleep-and-health']],
   steps:[
-   {n:'Отбой',act:'Выбери время отбоя на сегодня',how:'Отсчитай от будильника не меньше 7 часов и добавь время, чтобы уснуть.'},
-   {n:'Экраны',act:'Убери экраны за 30 минут до сна',how:'Заряжай телефон там, откуда до него не дотянуться из кровати.'},
-   {n:'Спальня',act:'Сделай спальню тихой и прохладной',how:'Проветри, задёрни шторы, убери лишний свет и шум.'},
-   {n:'Ужин',act:'Без плотной еды и алкоголя',how:'Ужинай пораньше. Если проголодаешься, перекуси чем-то лёгким.'},
-   {n:'Кофеин',act:'До утра без кофеина',how:'После обеда замени кофе и крепкий чай водой или напитком без кофеина.'},
-   {n:'Движение',act:'Отметь: сегодня было движение',how:'Прогулка тоже считается. Лучше днём, чем перед самым сном.'}
+   {n:'Отбой',act:'Выбрать время отбоя на сегодня',how:'Отсчитать от будильника не меньше 7 часов и добавить время, чтобы уснуть.'},
+   {n:'Экраны',act:'Убрать экраны за 30 минут до сна',how:'Заряжать телефон там, откуда до него не дотянуться из кровати.'},
+   {n:'Спальня',act:'Сделать спальню тихой и прохладной',how:'Проветрить, задёрнуть шторы, убрать лишний свет и шум.'},
+   {n:'Ужин',act:'Без плотной еды и алкоголя',how:'Лучше ужинать пораньше. Если захочется есть, можно перекусить чем-то лёгким.'},
+   {n:'Кофеин',act:'До утра без кофеина',how:'После обеда можно заменить кофе и крепкий чай водой или напитком без кофеина.'},
+   {n:'Движение',act:'Отметить: сегодня было движение',how:'Прогулка тоже считается. Лучше днём, чем перед самым сном.'}
   ]}
 };
-var NEXT={ochnulsya:['son','Вечером'],zaryadka:['son','Вечером'],son:['ochnulsya','Завтра утром']};
+var NEXT={ochnulsya:['zaryadka','Дальше по желанию'],zaryadka:['son','Вечером'],son:['ochnulsya','Завтра утром']};
 var CHEERS=['Начало положено. Дальше пойдёт легче.','Маленькая победа засчитана. Можно себя похвалить.','Это уже сделано, и сделано тобой.'];
 var SUN='<svg class="sunny" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Довольное солнышко"><g stroke="var(--sun)" stroke-width="7" stroke-linecap="round"><path d="M60 8v12M60 100v12M8 60h12M100 60h12M23 23l9 9M88 88l9 9M97 23l-9 9M32 88l-9 9"/></g><circle cx="60" cy="60" r="32" fill="var(--sun)"/><g fill="none" stroke="#2a2100" stroke-width="3.5" stroke-linecap="round"><path d="M45 55q5-6 10 0M65 55q5-6 10 0M47 68q13 13 26 0"/></g><g fill="#ff8a6b" opacity=".7"><circle cx="41" cy="66" r="4.5"/><circle cx="79" cy="66" r="4.5"/></g></svg>';
 var STUCK = {
- 1:'Открой то, с чем надо работать, и минуту просто смотри. Делать ничего не нужно.',
- 5:'Выбери самый маленький кусок задачи и делай только его.',
+ 1:'Открыть то, с чем надо работать, и минуту просто смотреть. Делать ничего не нужно.',
+ 5:'Выбрать самый маленький кусок задачи и делать только его.',
  10:'Сначала 2 минуты физухи или 2 минуты ничего. Потом 8 минут задачи.',
- 30:'Убери телефон, поставь таймер и веди одну задачу до сигнала.'
+ 30:'Убрать телефон, поставить таймер и вести одну задачу до сигнала.'
 };
-var st = {sc:'low',kind:'Все',pick:null,alt:{},stuck:null,level:1,i:0,cur:null,from:null,resume:null,done:0};
+var st = {sc:'low',kind:'Все',pick:null,alt:{},stuck:null,level:1,i:0,cur:null,done:0};
 var app=document.getElementById('app');
 
 function suggest(){
@@ -134,7 +135,7 @@ function suggest(){
 }
 function now(){
  var s=SC[st.sc], sg=suggest();
- var h='<p class="small">Прототип: показатели ниже примерные, не твои. Переключи, чтобы увидеть разницу.</p><div class="row">';
+ var h='<p class="small">Прототип: показатели ниже примерные, не твои. Можно переключить и увидеть разницу.</p><div class="row">';
  for(var k in SC) h+='<button data-sc="'+k+'" aria-pressed="'+(k===st.sc)+'">'+SC[k].label+'</button>';
  h+='</div><h1>'+s.phrase+'</h1><section class="card"><div class="metrics"><div><b>'+s.sleep+'</b><span class="small">сон</span></div><div><b>'+s.stress+'</b><span class="small">стресс</span></div><div><b>'+s.pulse+'</b><span class="small">пульс в покое</span></div></div></section>';
  h+='<section class="card"><h2>Готовность</h2>';
@@ -145,11 +146,11 @@ function now(){
  });
  h+='</section><section class="card"><h2>Следующий шаг</h2>';
  if(sg) h+='<p class="big">'+P[sg[0]].name+'</p><p class="small">'+sg[1]+'</p><button class="primary" data-go="'+sg[0]+'">Начать</button>';
- else h+='<p>Бери самую сложную задачу, пока есть силы.</p>';
+ else h+='<p>Самое время для самой сложной задачи, пока есть силы.</p>';
  h+='</section><section class="card"><h2>Не могу взяться</h2><p class="small">Сколько времени осилишь?</p><div class="row">';
  [1,5,10,30].forEach(function(m){h+='<button data-min="'+m+'" aria-pressed="'+(st.stuck===m)+'">'+m+' мин</button>'});
  h+='</div>';
- if(st.stuck) h+='<p>'+STUCK[st.stuck]+'</p><p class="small">Мозг сопротивляется? Включай режим исследователя: любопытство сильнее лени.</p><span class="tag">Черновик</span>';
+ if(st.stuck) h+='<p>'+STUCK[st.stuck]+'</p><p class="small">Мозг сопротивляется? Можно включить режим исследователя: любопытство сильнее лени.</p><span class="tag">Черновик</span>';
  h+='</section><p class="small">Ближайшая задача появится здесь после подключения календаря.</p>';
  return h;
 }
@@ -171,8 +172,9 @@ function proto(k){
   p.why.forEach(function(x){h+='<p>'+x+'</p>'});
   if(p.src) h+='<p class="small">'+p.src.map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a>'}).join(' · ')+'</p>';
   h+='</section>';
-  if(p.warn) h+='<p class="warn">'+p.warn+'</p>';
+  if(p.outro) h+='<p class="big">'+p.outro+'</p>';
   h+='<button class="primary" data-level="2">Дальше: как это делать</button>';
+  if(p.warn) h+='<p class="warn bottom">'+p.warn+'</p>';
  }else if(L===2){
   h+='<span class="tag">'+p.status+'</span>';
   if(p.intro) h+='<p>'+p.intro+'</p>';
@@ -183,21 +185,19 @@ function proto(k){
   h+='<div class="progress" role="img" aria-label="Шаг '+(st.i+1)+' из '+n+'">';
   for(var x=0;x<n;x++) h+='<i'+(x<=st.i?' class="on"':'')+'></i>';
   h+='</div><section class="card step"><p class="big">'+(s.act||s.n)+'</p>';
+  if(s.show) h+='<p>'+s.how+'</p>';
   if(s.cnt) h+='<p class="count">'+s.cnt+'</p>';
-  if(s.warn) h+='<p class="warn">'+s.warn+'</p>';
-  if(s.go) h+='<button class="primary" data-go="'+s.go+'" data-from="'+k+'">Открыть зарядку</button>';
   h+='</section>';
-  if(p.warn) h+='<details class="small"><summary>Когда не делать</summary><p>'+p.warn+'</p></details>';
   h+='<div class="row">'+(st.i?'<button data-prev="1">Назад</button>':'')+'<button class="sun" data-next="1" style="flex-grow:2">Сделано</button></div>';
+  if(s.warn) h+='<p class="warn bottom">'+s.warn+'</p>';
+  if(p.warn) h+='<details class="small bottom"><summary>Когда не делать</summary><p>'+p.warn+'</p></details>';
  }
  return h;
 }
 function reward(k){
- var back=k==='zaryadka'&&st.from==='ochnulsya';
  var h='<section class="card reward">'+SUN+'<p class="win">Успех!</p><p>'+CHEERS[st.done%CHEERS.length]+'</p></section>';
- h+='<section class="card"><p class="small">'+(back?'Остался последний шаг':NEXT[k][1])+'</p><h2>'+(back?'Завершить «Очнулся»':P[NEXT[k][0]].name)+'</h2>';
- h+=back?'<button class="primary" data-finish="ochnulsya">Завершить</button>':'<button class="primary" data-go="'+NEXT[k][0]+'">Открыть следующий протокол</button>';
- return h+'</section><button data-restart="1">Пройти ещё раз</button>';
+ h+='<section class="card"><p class="small">'+NEXT[k][1]+'</p><h2>'+P[NEXT[k][0]].name+'</h2><button class="primary" data-go="'+NEXT[k][0]+'">Открыть следующий протокол</button></section>';
+ return h+'<button data-restart="1">Пройти ещё раз</button>';
 }
 var KINDS=['Все','Определение','Майндсет','Почитать','Посмотреть'];
 var CARDS=[
@@ -242,9 +242,7 @@ function data(){
 function render(){
  var k=location.hash.slice(1)||'protocols';
  if(k!==st.cur){
-  st.cur=k; var r=st.resume&&st.resume===k; st.resume=null;
-  st.level=r?3:1; st.i=r?P[k].steps.length:0; if(r) st.done++;
-  if(k!=='zaryadka') st.from=null;
+  st.cur=k; st.level=1; st.i=0;
   window.scrollTo(0,0)
  }
  var V={protocols:list,now:now,cloud:cloud,calendar:calendar,data:data};
@@ -256,8 +254,6 @@ function render(){
 }
 document.addEventListener('click',function(e){
  var b=e.target.closest('button'); if(!b) return;
- if(b.dataset.finish){ st.resume=b.dataset.finish; location.hash=b.dataset.finish; return; }
- if(b.dataset.from) st.from=b.dataset.from;
  if(b.dataset.go){ if(location.hash.slice(1)===b.dataset.go) return; location.hash=b.dataset.go; return; }
  if(b.dataset.sc) st.sc=b.dataset.sc;
  else if(b.dataset.min) st.stuck=+b.dataset.min;
