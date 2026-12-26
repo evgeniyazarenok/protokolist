@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Протоколист">
+<meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10121f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Протоколист: как начать</title>
+<script>
+/* Если страницу добавили на экран «Домой», иконка открывает сам сервис, а не инструкцию */
+if(navigator.standalone||matchMedia('(display-mode: standalone)').matches) location.replace('../');
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
+<style>
+:root{--bg:#eef0f7;--card:#fff;--fg:#181b2e;--mute:#585d78;--line:#d8dbe8;--accent:#3a46d0;--on-accent:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#10121f;--card:#1a1d30;--fg:#eceefa;--mute:#a5a9c4;--line:#30344d;--accent:#8e97ff;--on-accent:#0d0f1f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 'Onest',system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+h1{font:600 24px/1.3 'Unbounded',system-ui,sans-serif;margin:0;text-wrap:balance}
+h2{font:500 16px/1.35 'Unbounded',system-ui,sans-serif;margin:0}
+p{margin:0}
+.card{background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.draft{border:2px dashed var(--line);border-radius:16px;padding:20px 16px;color:var(--mute);text-align:center}
+ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.small{font-size:13px;color:var(--mute)}
+.go{display:block;text-align:center;background:var(--accent);color:var(--on-accent);border-radius:12px;padding:14px;font-weight:600;text-decoration:none}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Привет! Это Протоколист</h1>
+<p>Он помогает, когда не понимаешь, что делать и с чего начать.</p>
+<div class="draft">Здесь будет твой текст</div>
+<section class="card">
+<h2>Добавь на экран «Домой»</h2>
+<ol>
+<li>Открой эту страницу на iPhone в <b>Safari</b>.</li>
+<li>Нажми <b>⋯</b> рядом с адресом и выбери <b>«Поделиться»</b>. Если значок «Поделиться» (квадрат со стрелкой вверх) виден сразу, нажми его.</li>
+<li>Пролистай список и выбери <b>«На экран „Домой“»</b>.</li>
+<li>Если есть переключатель <b>«Открывать как веб-приложение»</b>, оставь его включённым.</li>
+<li>Нажми <b>«Добавить»</b>.</li>
+</ol>
+<p class="small">На экране появится значок «Протоколист». Он открывает сразу сервис, без этой инструкции.</p>
+</section>
+<section class="card">
+<h2>Как начать</h2>
+<ol>
+<li>Утром открой Протоколист вместо соцсетей.</li>
+<li>Выбери протокол.</li>
+<li>Прочитай, почему это сработает и как это делать.</li>
+<li>Переходи к «Делаем» и отмечай шаги по одному.</li>
+<li>Забери свой «Успех!» и посмотри, что дальше.</li>
+</ol>
+</section>
+<a class="go" href="../">Открыть Протоколист</a>
+<p class="small">Это ранняя версия: тексты ещё дорабатываются, а показатели на экране «Сейчас» примерные.</p>
+</main>
+</body>
+</html>
